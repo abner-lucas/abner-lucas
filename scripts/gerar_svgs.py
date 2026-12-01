@@ -4,7 +4,13 @@ Gera as imagens animadas do README com a identidade visual de profabnerlucas.com
 cores e fontes do portfólio, robozinho mascote, etiquetas com porca sextavada e
 trilha de circuito, faixa de tecnologias e cartões dos subapps.
 
-Uso:
+Os dados vêm de onde já estão: subapps, números (desde, turmas) e pesquisa saem
+de abner-lucas/portfolio (conteudo/*.ts, a fonte de profabnerlucas.com); total de
+repositórios e foto, da API do GitHub. O script também reescreve no README os
+blocos entre <!-- subapps:inicio/fim --> e <!-- pesquisa:inicio/fim -->.
+Roda toda semana em .github/workflows/atualizar-perfil.yml.
+
+Uso (precisa do Node 22.18+ para ler os arquivos .ts):
     pip install fonttools
     python scripts/gerar_svgs.py
 
@@ -17,8 +23,11 @@ import base64
 import hashlib
 import io
 import json
+import os
 import random
 import re
+import subprocess
+import tempfile
 import urllib.parse
 import urllib.request
 from collections import defaultdict
@@ -86,41 +95,8 @@ ICONES = {
 }
 
 # --------------------------------------------------------------------------
-# Conteúdo (espelha conteudo/perfil.ts e conteudo/subapps.ts do portfólio)
+# Conteúdo fixo do README (subapps, números e pesquisa vêm do portfólio)
 # --------------------------------------------------------------------------
-
-SUBAPPS = [
-    {
-        'capa': 'missao-osi', 'nome': 'Missão OSI · Investigadores da Rede', 'categoria': 'Redes de Computadores',
-        'descricao': 'A rede do laboratório caiu! Estudantes investigam as sete camadas com testes simulados, Atlas OSI e caderno de evidências.',
-        'tecnologias': ['Next.js', 'Simulação', 'Gamificação'], 'repositorio': 'missao-osi', 'tom': 'verde',
-    },
-    {
-        'capa': 'geo3d', 'nome': 'Geo3D · Laboratório Interativo', 'categoria': 'Computação Gráfica',
-        'descricao': 'Cinco sólidos com animações de planificação, projeções ortogonais e dez desafios. Acessível (WCAG 2.2 AA) e com Libras.',
-        'tecnologias': ['Three.js', 'Next.js', 'Supabase'], 'repositorio': 'geo3d-lab-interativo-cg', 'tom': 'lima',
-    },
-    {
-        'capa': 'letramento-ia', 'nome': 'Letramento Digital em IA', 'categoria': 'Extensão',
-        'descricao': 'Curso de Letramento Digital em IA para estudantes e comunidades de Belém, em parceria PRODEPA, iSACI, IFPA e UFPA.',
-        'tecnologias': ['Next.js', 'Engenharia de prompts', 'IA'], 'repositorio': 'letramento-digital-em-ia', 'tom': 'violeta',
-    },
-    {
-        'capa': 'monitor-acai', 'nome': 'MonitorAçaí', 'categoria': 'Pesquisa · IoT',
-        'descricao': 'Rodízio aleatório de sensores de umidade do solo (FDR) no sistema agroflorestal irrigado de açaí do Campus Breves.',
-        'tecnologias': ['Next.js', 'Supabase', 'SheetJS'], 'repositorio': 'monitor-acai', 'tom': 'coral',
-    },
-    {
-        'capa': 'computacao-grafica', 'nome': 'Portal de Computação Gráfica', 'categoria': 'Disciplina',
-        'descricao': 'Trilha de aprendizado, modelos 3D interativos com Three.js e roteiros das avaliações práticas da disciplina.',
-        'tecnologias': ['Three.js', 'WebGL', 'GLTF'], 'repositorio': 'computacao-grafica', 'tom': 'azul',
-    },
-    {
-        'capa': 'programacao-web', 'nome': 'Portal de Programação Web', 'categoria': 'Disciplina',
-        'descricao': 'Projetos práticos comentados, roteiros em PDF e pacotes de atividades de HTML5, CSS3 e JavaScript.',
-        'tecnologias': ['HTML5', 'CSS3', 'JavaScript'], 'repositorio': 'programacao-web', 'tom': 'ambar',
-    },
-]
 
 TITULOS = [
     {'arquivo': '01-sobre', 'numero': 1, 'rotulo': 'Sobre mim', 'titulo': 'Prazer, eu sou', 'destaque': 'Ábner Lucas.'},
@@ -142,15 +118,28 @@ FAIXA = [
 # --------------------------------------------------------------------------
 
 
-def baixar(url, ua='gerar-svgs'):
+def baixar(url, ua='gerar-svgs', cache=True):
     CACHE.mkdir(parents=True, exist_ok=True)
     arquivo = CACHE / hashlib.sha1(f'{url}|{ua}'.encode()).hexdigest()
-    if arquivo.exists():
+    if cache and arquivo.exists():
         return arquivo.read_bytes()
-    pedido = urllib.request.Request(url, headers={'User-Agent': ua})
-    dados = urllib.request.urlopen(pedido, timeout=60).read()
+    cabecalhos = {'User-Agent': ua}
+    if url.startswith('https://api.github.com/') and os.environ.get('GITHUB_TOKEN'):
+        cabecalhos['Authorization'] = f"Bearer {os.environ['GITHUB_TOKEN']}"
+    dados = urllib.request.urlopen(urllib.request.Request(url, headers=cabecalhos), timeout=60).read()
     arquivo.write_bytes(dados)
     return dados
+
+
+def do_site(nome):
+    """Lê conteudo/<nome>.ts do portfólio (a fonte de profabnerlucas.com) rodando o TypeScript no Node 22.18+."""
+    with tempfile.TemporaryDirectory() as pasta:
+        arquivo = Path(pasta) / f'{nome}.ts'
+        arquivo.write_bytes(baixar(f'{PORTFOLIO}/conteudo/{nome}.ts', cache=False))
+        codigo = f'const m = await import({json.dumps(arquivo.as_uri())}); process.stdout.write(JSON.stringify(m))'
+        saida = subprocess.run(['node', '--input-type=module', '-e', codigo],
+                               capture_output=True, check=True, encoding='utf-8').stdout
+    return json.loads(saida)
 
 
 def url_fonte(chave, texto=None, woff2=False):
@@ -578,11 +567,11 @@ def capa(nome):
     return attrs, miolo
 
 
-def cartoes():
+def cartoes(subapps):
     L, R, pad = 480, 28, 26
     w_texto = L - 2 * pad
     medidas = []
-    for app in SUBAPPS:
+    for app in subapps:
         titulo = quebrar('titulo', app['nome'], 23, w_texto)
         descricao = quebrar('texto', app['descricao'], 15, w_texto)
         medidas.append((titulo, descricao))
@@ -591,7 +580,7 @@ def cartoes():
     A = 300 + pad + max_t * 29 + 12 + max_d * 23 + 18 + 26 + 20 + 42 + 16 + 14 + pad
 
     arquivos = {}
-    for app, (titulo, descricao) in zip(SUBAPPS, medidas):
+    for app, (titulo, descricao) in zip(subapps, medidas):
         tom = TONS[app['tom']]
         s = Svg(L, A, f"{app['nome']} ({app['categoria']}): {app['descricao']}")
         clip, clip_capa = s.id('cartao'), s.id('capa')
@@ -633,9 +622,9 @@ def cartoes():
     return arquivos
 
 
-def sobre(retrato):
+def sobre(retrato, desde):
     L, A = 440, 540
-    s = Svg(L, A, 'Foco, curiosidade e código. Professor desde 2015.')
+    s = Svg(L, A, f'Foco, curiosidade e código. Professor desde {desde}.')
     cx0, cy0, cw, ch, cr = 30, 24, 380, 478, 32
     clip, clip_foto = s.id('cartao'), s.id('foto')
     r = cw * 0.78 / 2
@@ -654,7 +643,7 @@ def sobre(retrato):
              f'<circle cx="{n(fx)}" cy="{n(fy)}" r="{n(r - 3)}" fill="none" stroke="{TINTA_ESCURA}" stroke-width="6"/>')
     c.append(f'<g transform="rotate(6 {cx0 + cw - 62} {cy0 + 70})">' + robozinho(cx0 + cw - 110, cy0 + 26, 92, corpo='#ffffff') + '</g>')
     c.append('</g></g>')
-    rotulo = 'professor desde 2015 ✦'
+    rotulo = f'professor desde {desde} ✦'
     w = largura('mao', rotulo, 27) + 34
     c.append(f'<g transform="translate(4 404) rotate(-8)"><g class="flutua" style="animation-duration:6s">'
              f'<rect width="{n(w)}" height="50" rx="16" fill="{PALCO}"/>'
@@ -727,15 +716,62 @@ def gravar(caminho, conteudo):
     print(f'{caminho}: {len(conteudo.encode()) / 1024:.0f} KB')
 
 
+def readme_subapps(subapps):
+    linhas = []
+    for i in range(0, len(subapps), 2):
+        linhas.append('<p align="center">')
+        for app in subapps[i:i + 2]:
+            link = app.get('demo') or f"https://github.com/{USUARIO}/{app['repositorio']}"
+            alt = esc(f"{app['nome']}: {app['descricao']}")
+            linhas.append(f'  <a href="{link}"><img src="assets/subapps/{app["capa"]}.svg" width="48%" alt="{alt}"/></a>')
+        linhas.append('</p>')
+    fontes = [f'  <a href="https://github.com/{USUARIO}/{a["repositorio"]}">{a["repositorio"]}</a>' for a in subapps]
+    linhas += ['', '<p align="center"><sub>', '  Código-fonte:', ' ·\n'.join(fontes), '</sub></p>']
+    return '\n'.join(linhas)
+
+
+def readme_pesquisa(trabalhos):
+    linhas = ['| Ano | Trabalho | Tipo |', '| :-: | :-- | :-- |']
+    escolhidos = [t for t in trabalhos if t['categoria'] in ('Projeto de pesquisa', 'Capítulo de livro', 'Pesquisa aberta')]
+    for t in sorted(escolhidos, key=lambda t: -t['ano']):
+        titulo = t['titulo'].replace('|', r'\|')
+        if ': ' in titulo:
+            antes, depois = titulo.split(': ', 1)
+            titulo = f'**{antes}:** {depois}'
+        elif t['categoria'] == 'Capítulo de livro':
+            titulo = f'**{titulo}**'
+        if t.get('url'):
+            titulo = f"[{titulo}]({t['url']})"
+        if t['categoria'] == 'Capítulo de livro':
+            titulo += f" · {t['detalhe'].split(' · ')[0]}"
+        if t.get('emAndamento'):
+            titulo += ' · *em andamento*'
+        linhas.append(f"| {t['ano']} | {titulo} | {t['categoria']} |")
+    return '\n'.join(linhas)
+
+
+def trocar_bloco(texto, nome, conteudo):
+    padrao = re.compile(rf'(<!-- {nome}:inicio -->\n).*?(\n<!-- {nome}:fim -->)', re.S)
+    if not padrao.search(texto):
+        raise SystemExit(f'Marcadores <!-- {nome}:inicio/fim --> não encontrados no README')
+    return padrao.sub(lambda m: m.group(1) + conteudo + m.group(2), texto)
+
+
 def main():
     from datetime import date
 
-    repos = json.loads(baixar(f'https://api.github.com/users/{USUARIO}'))['public_repos']
+    perfil = do_site('perfil')
+    desde, turmas = perfil['numeros']['desde'], perfil['numeros']['turmas']
+    usuario = json.loads(baixar(f'https://api.github.com/users/{USUARIO}', cache=False))
+    # shortcut: lê só a primeira página (100 repositórios); paginar se passar disso
+    publicos = {r['name'] for r in json.loads(baixar(f'https://api.github.com/users/{USUARIO}/repos?per_page=100', cache=False))}
+    # Só entram os subapps do site cujo repositório existe e é público
+    subapps = [a for a in do_site('subapps')['subapps'] if a['repositorio'] in publicos]
     numeros = [
-        (str(date.today().year - 2015), 'anos de docência (desde 2015)'),
-        ('69', 'turmas no SIGAA'),
-        (str(repos), 'repositórios abertos'),
-        (str(len(SUBAPPS)), 'subapps educacionais'),
+        (str(date.today().year - desde), f'anos de docência (desde {desde})'),
+        (str(turmas), 'turmas no SIGAA'),
+        (str(usuario['public_repos']), 'repositórios abertos'),
+        (str(len(subapps)), 'subapps educacionais'),
     ]
     gravar('abertura.svg', abertura(numeros))
     for dados in TITULOS:
@@ -743,17 +779,29 @@ def main():
             gravar(f"titulos/{dados['arquivo']}-{tema}.svg", titulo_secao(dados, tema))
     for tema in TEMAS:
         gravar(f'faixa-{tema}.svg', faixa(tema))
-    for nome, conteudo in cartoes().items():
+    gerados = cartoes(subapps)
+    for nome, conteudo in gerados.items():
         gravar(f'subapps/{nome}.svg', conteudo)
-    foto = baixar(f'https://avatars.githubusercontent.com/{USUARIO}?s=460')
+    for antigo in (SAIDA / 'subapps').glob('*.svg'):
+        if antigo.stem not in gerados:
+            antigo.unlink()
+            print(f'subapps/{antigo.name}: removido (saiu do site)')
+    foto = baixar(f'https://avatars.githubusercontent.com/{USUARIO}?s=460', cache=False)
     tipo = 'image/png' if foto[:4] == b'\x89PNG' else 'image/jpeg'
-    gravar('sobre.svg', sobre(f'data:{tipo};base64,{base64.b64encode(foto).decode()}'))
+    gravar('sobre.svg', sobre(f'data:{tipo};base64,{base64.b64encode(foto).decode()}', desde))
     gravar('botoes/fale-comigo.svg', botao('Fale comigo', MARCA, '#ffffff', 'email'))
     gravar('botoes/site.svg', botao('profabnerlucas.com', LIMA, TINTA_ESCURA, seta=True))
     gravar('botoes/linkedin.svg', botao('LinkedIn', PALCO, PALCO_TINTA, 'linkedin', LIMA, borda='#2b5446'))
     gravar('botoes/lattes.svg', botao('Lattes', PALCO, PALCO_TINTA, 'capelo', LIMA, borda='#2b5446'))
     gravar('botoes/orcid.svg', botao('ORCID', PALCO, PALCO_TINTA, cor_icone=LIMA, borda='#2b5446', orcid=True))
     gravar('rodape.svg', rodape())
+
+    readme = RAIZ / 'README.md'
+    texto = readme.read_text(encoding='utf-8')
+    texto = trocar_bloco(texto, 'subapps', readme_subapps(subapps))
+    texto = trocar_bloco(texto, 'pesquisa', readme_pesquisa(do_site('pesquisa')['trabalhos']))
+    readme.write_text(texto, encoding='utf-8', newline='\n')
+    print('README.md: subapps e pesquisa atualizados')
 
 
 if __name__ == '__main__':

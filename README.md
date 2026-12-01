@@ -42,28 +42,48 @@ Na pesquisa, trabalho com **Deep Learning**, redes neurais artificiais, sinais c
   <img src="assets/titulos/02-laboratorio-claro.svg" width="100%" alt="02 · Laboratório aberto — Subapps que viram sala de aula. Psiu: tudo é código aberto, pode estudar à vontade!"/>
 </picture>
 
+<!-- subapps:inicio -->
 <p align="center">
-  <a href="https://osi.profabnerlucas.com/"><img src="assets/subapps/missao-osi.svg" width="48%" alt="Missão OSI · Investigadores da Rede: estudantes investigam as sete camadas do modelo OSI com testes simulados"/></a>
-  <a href="https://geo3d-lab-interativo.vercel.app/"><img src="assets/subapps/geo3d.svg" width="48%" alt="Geo3D · Laboratório Interativo: sólidos 3D com planificação, projeções ortogonais e desafios"/></a>
+  <a href="https://github.com/abner-lucas/geo3d-lab-interativo-cg"><img src="assets/subapps/geo3d.svg" width="48%" alt="Geo3D · Laboratório Interativo: Cinco sólidos com animações de planificação, projeções ortogonais e dez desafios. Acessível (WCAG 2.2 AA) e com Libras."/></a>
+  <a href="https://abner-lucas.github.io/letramento-digital-em-ia/"><img src="assets/subapps/letramento-ia.svg" width="48%" alt="Letramento Digital em IA: Plataforma do curso de Letramento Digital em IA para estudantes e comunidades de Belém, em parceria PRODEPA, iSACI, IFPA e UFPA."/></a>
 </p>
 <p align="center">
-  <a href="https://abner-lucas.github.io/letramento-digital-em-ia/"><img src="assets/subapps/letramento-ia.svg" width="48%" alt="Letramento Digital em IA: curso para estudantes e comunidades de Belém"/></a>
-  <a href="https://monitoracai.profabnerlucas.com"><img src="assets/subapps/monitor-acai.svg" width="48%" alt="MonitorAçaí: rodízio de sensores de umidade do solo no sistema agroflorestal de açaí"/></a>
+  <a href="https://monitoracai.profabnerlucas.com"><img src="assets/subapps/monitor-acai.svg" width="48%" alt="MonitorAçaí: Rodízio aleatório de sensores de umidade do solo (FDR) no sistema agroflorestal irrigado de açaí do Campus Breves, com exportação para planilhas."/></a>
+  <a href="https://abner-lucas.github.io/computacao-grafica/"><img src="assets/subapps/computacao-grafica.svg" width="48%" alt="Portal de Computação Gráfica: Trilha de aprendizado, modelos 3D interativos com Three.js e roteiros das avaliações práticas da disciplina."/></a>
 </p>
 <p align="center">
-  <a href="https://abner-lucas.github.io/computacao-grafica/"><img src="assets/subapps/computacao-grafica.svg" width="48%" alt="Portal de Computação Gráfica: trilha de aprendizado e modelos 3D interativos"/></a>
-  <a href="https://abner-lucas.github.io/programacao-web/"><img src="assets/subapps/programacao-web.svg" width="48%" alt="Portal de Programação Web: projetos práticos e roteiros de HTML5, CSS3 e JavaScript"/></a>
+  <a href="https://abner-lucas.github.io/programacao-web/"><img src="assets/subapps/programacao-web.svg" width="48%" alt="Portal de Programação Web: Projetos práticos comentados, roteiros em PDF e pacotes de atividades de HTML5, CSS3 e JavaScript."/></a>
+  <a href="https://osi.profabnerlucas.com/"><img src="assets/subapps/missao-osi.svg" width="48%" alt="Missão OSI · Investigadores da Rede: A rede do laboratório caiu! Estudantes do 1º ano investigam as sete camadas com testes simulados (tensão, ARP, ping, TCP, HTTP), Atlas OSI e caderno de evidências."/></a>
+</p>
+<p align="center">
+  <a href="https://abner-lucas.github.io/estrutura-de-dados/"><img src="assets/subapps/estrutura-de-dados.svg" width="48%" alt="Portal de Estrutura de Dados: Aulas com slides animados, Simulador Estoque ABB, bancadas de pilha, fila, lista ligada e ordenação, e 15 práticas no Colab."/></a>
+  <a href="https://abner-lucas.github.io/redes-computadores/"><img src="assets/subapps/redes-computadores.svg" width="48%" alt="Portal de Redes de Computadores: Cinco laboratórios no Packet Tracer com passo a passo, montagem de cabo UTP, quiz das camadas OSI e medidor de ping."/></a>
+</p>
+<p align="center">
+  <a href="https://abner-lucas.github.io/eletronica-basica/"><img src="assets/subapps/eletronica-basica.svg" width="48%" alt="Portal de Eletrônica Básica: Do elétron ao circuito: laboratório virtual e projetos de placa no EasyEDA, do pisca-LED com NE555 ao seletor de LEDs."/></a>
+  <a href="https://abner-lucas.github.io/manutencao-suporte-pc/"><img src="assets/subapps/manutencao-suporte-pc.svg" width="48%" alt="Portal de Manutenção e Suporte: Bancada de montagem e POST, diagnóstico de defeitos, particionador MBR × GPT e laboratório de benchmark."/></a>
+</p>
+<p align="center">
+  <a href="https://abner-lucas.github.io/oficinas/impressao-3d"><img src="assets/subapps/oficinas.svg" width="48%" alt="Oficinas · Impressão 3D: Oficina aberta à comunidade: do modelo pronto à peça impressa, com simulador de fatiador, guias e material de apoio."/></a>
+  <a href="https://makermarajo.com/"><img src="assets/subapps/maker-marajo.svg" width="48%" alt="IFPA MAKER Marajó: Portal interativo 3D do laboratório de prototipagem do Campus Breves: equipamentos, projetos, serviços e agendamento."/></a>
 </p>
 
 <p align="center"><sub>
   Código-fonte:
-  <a href="https://github.com/abner-lucas/missao-osi">missao-osi</a> ·
   <a href="https://github.com/abner-lucas/geo3d-lab-interativo-cg">geo3d-lab-interativo-cg</a> ·
   <a href="https://github.com/abner-lucas/letramento-digital-em-ia">letramento-digital-em-ia</a> ·
   <a href="https://github.com/abner-lucas/monitor-acai">monitor-acai</a> ·
   <a href="https://github.com/abner-lucas/computacao-grafica">computacao-grafica</a> ·
-  <a href="https://github.com/abner-lucas/programacao-web">programacao-web</a>
+  <a href="https://github.com/abner-lucas/programacao-web">programacao-web</a> ·
+  <a href="https://github.com/abner-lucas/missao-osi">missao-osi</a> ·
+  <a href="https://github.com/abner-lucas/estrutura-de-dados">estrutura-de-dados</a> ·
+  <a href="https://github.com/abner-lucas/redes-computadores">redes-computadores</a> ·
+  <a href="https://github.com/abner-lucas/eletronica-basica">eletronica-basica</a> ·
+  <a href="https://github.com/abner-lucas/manutencao-suporte-pc">manutencao-suporte-pc</a> ·
+  <a href="https://github.com/abner-lucas/oficinas">oficinas</a> ·
+  <a href="https://github.com/abner-lucas/maker-marajo">maker-marajo</a>
 </sub></p>
+<!-- subapps:fim -->
 
 <br/>
 
@@ -72,6 +92,7 @@ Na pesquisa, trabalho com **Deep Learning**, redes neurais artificiais, sinais c
   <img src="assets/titulos/03-pesquisa-claro.svg" width="100%" alt="03 · Pesquisa e produção — Ciência feita no Marajó. Do açaí às ondas cerebrais."/>
 </picture>
 
+<!-- pesquisa:inicio -->
 | Ano | Trabalho | Tipo |
 | :-: | :-- | :-- |
 | 2026 | **Morfometria Computacional e IA:** otimização de peneiras no despolpamento do açaí em Breves-PA · *em andamento* | Projeto de pesquisa |
@@ -82,6 +103,7 @@ Na pesquisa, trabalho com **Deep Learning**, redes neurais artificiais, sinais c
 | 2024 | [Otimização de hiperparâmetros de redes neurais com PSO](https://github.com/abner-lucas/PSO-Hyperparameter-Optimization-Classification) | Pesquisa aberta |
 | 2023 | [**Deep Learning Applied to ERP in the Search for Spatial Intelligence Signatures**](https://doi.org/10.1007/978-3-031-27524-1_77) · Springer | Capítulo de livro |
 | 2023 | **Consulta Inteligente:** chatbot com IA para atendimento à comunidade do IFPA Campus Breves | Projeto de pesquisa |
+<!-- pesquisa:fim -->
 
 <p align="center"><sub>
   Orientações de TCC, extensão e a lista completa em <a href="https://profabnerlucas.com/pesquisa">profabnerlucas.com/pesquisa</a> ·

@@ -1,0 +1,56 @@
+# Gera de novo as imagens de assets/ e os blocos do README (subapps e pesquisa)
+# com os dados de profabnerlucas.com (repositório portfolio) e da API do GitHub,
+# e faz commit só se algo mudou.
+name: Atualizar perfil
+
+on:
+  schedule:
+    - cron: "0 9 * * 1" # toda segunda-feira, 6h em Belém
+  workflow_dispatch: # permite rodar manualmente na aba Actions
+  push:
+    branches: [main]
+    paths:
+      - scripts/gerar_svgs.py
+      - .github/workflows/atualizar-perfil.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-perfil
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # O Node lê os arquivos .ts de conteudo/ do portfólio (remoção de tipos nativa)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Gerar imagens e README
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          pip install fonttools
+          python scripts/gerar_svgs.py
+
+      - name: Commit se mudou
+        run: |
+          git add -A assets README.md
+          if git diff --cached --quiet; then
+            echo "Nada mudou."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Atualiza o perfil com os dados do site e do GitHub"
+          git push
