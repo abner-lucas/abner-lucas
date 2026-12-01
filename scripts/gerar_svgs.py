@@ -577,7 +577,8 @@ def cartoes(subapps):
         medidas.append((titulo, descricao))
     max_t = max(len(m[0]) for m in medidas)
     max_d = max(len(m[1]) for m in medidas)
-    A = 300 + pad + max_t * 29 + 12 + max_d * 23 + 18 + 26 + 20 + 42 + 16 + 14 + pad
+    CAPA = 150  # faixa da capa; o cartão inteiro é o link, então não há botão
+    A = CAPA + pad + max_t * 29 + 8 + max_d * 23 + 14 + 26 + pad
 
     arquivos = {}
     for app, (titulo, descricao) in zip(subapps, medidas):
@@ -585,38 +586,32 @@ def cartoes(subapps):
         s = Svg(L, A, f"{app['nome']} ({app['categoria']}): {app['descricao']}")
         clip, clip_capa = s.id('cartao'), s.id('capa')
         s.defs.append(f'<clipPath id="{clip}"><rect width="{L}" height="{A}" rx="{R}"/></clipPath>'
-                      f'<clipPath id="{clip_capa}"><rect width="{L}" height="300"/></clipPath>')
+                      f'<clipPath id="{clip_capa}"><rect width="{L}" height="{CAPA}"/></clipPath>')
         attrs, miolo = capa(app['capa'])
         c = s.corpo
         c.append(f'<g clip-path="url(#{clip})"><rect width="{L}" height="{A}" fill="{PALCO_CARTAO}"/>')
-        c.append(f'<g clip-path="url(#{clip_capa})"><rect width="{L}" height="300" fill="{tom}"/>'
-                 f'<svg x="0" y="0" width="{L}" height="300" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice"{attrs}>{miolo}</svg></g>')
+        c.append(f'<g clip-path="url(#{clip_capa})"><rect width="{L}" height="{CAPA}" fill="{tom}"/>'
+                 f'<svg x="0" y="0" width="{L}" height="{CAPA}" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice"{attrs}>{miolo}</svg></g>')
         w_cat = largura('forte', app['categoria'], 12.5) + 26
-        c.append(f'<rect x="16" y="16" width="{n(w_cat)}" height="28" rx="14" fill="{TINTA_ESCURA}" fill-opacity=".82"/>'
-                 + s.texto(29, 34.5, app['categoria'], 'forte', 12.5, '#ffffff'))
-        y = 300 + pad + 22
+        c.append(f'<rect x="14" y="14" width="{n(w_cat)}" height="28" rx="14" fill="{TINTA_ESCURA}" fill-opacity=".82"/>'
+                 + s.texto(27, 32.5, app['categoria'], 'forte', 12.5, '#ffffff'))
+        y = CAPA + pad + 20
         for linha in titulo:
             c.append(s.texto(pad, y, linha, 'titulo', 23, PALCO_TINTA, espacamento=-0.3))
             y += 29
-        y += 12 - 29 + 23
+        y += 8 - 29 + 23
         for linha in descricao:
             c.append(s.texto(pad, y, linha, 'texto', 15, PALCO_SUAVE))
             y += 23
-        y = 300 + pad + max_t * 29 + 12 + max_d * 23 + 18
+        y = A - pad - 26
         x = pad
         for tec in app['tecnologias']:
             w = largura('mono', tec, 12) + 22
             c.append(f'<rect x="{n(x)}" y="{n(y)}" width="{n(w)}" height="26" rx="13" fill="{PALCO}"/>'
                      + s.texto(x + 11, y + 17.5, tec, 'mono', 12, PALCO_SUAVE))
             x += w + 7
-        y += 26 + 20
-        rotulo = 'Abrir o subapp'
-        w_bt = 20 + largura('forte', rotulo, 14.5) + 10 + 16 + 20
-        c.append(f'<rect x="{pad}" y="{n(y)}" width="{n(w_bt)}" height="42" rx="21" fill="{tom}"/>'
-                 + s.texto(pad + 20, y + 26.5, rotulo, 'forte', 14.5, TINTA_ESCURA)
-                 + icone('seta', pad + w_bt - 36, y + 13, 16, TINTA_ESCURA, 2.4))
-        y += 42 + 16 + 11
-        c.append(s.texto(pad, y, f"código aberto · github.com/{USUARIO}/{app['repositorio']}", 'mono', 11.5, PALCO_SUAVE))
+        c.append(f'<circle cx="{L - pad - 17}" cy="{n(y + 13)}" r="17" fill="{tom}"/>'
+                 + icone('seta', L - pad - 25, y + 5, 16, TINTA_ESCURA, 2.4))
         c.append(f'</g><rect x=".75" y=".75" width="{L - 1.5}" height="{n(A - 1.5)}" rx="{R}" fill="none" stroke="{PALCO_BORDA}" stroke-width="1.5"/>')
         arquivos[app['capa']] = s.svg()
     return arquivos
@@ -717,14 +712,13 @@ def gravar(caminho, conteudo):
 
 
 def readme_subapps(subapps):
-    linhas = []
-    for i in range(0, len(subapps), 2):
-        linhas.append('<p align="center">')
-        for app in subapps[i:i + 2]:
-            link = app.get('demo') or f"https://github.com/{USUARIO}/{app['repositorio']}"
-            alt = esc(f"{app['nome']}: {app['descricao']}")
-            linhas.append(f'  <a href="{link}"><img src="assets/subapps/{app["capa"]}.svg" width="48%" alt="{alt}"/></a>')
-        linhas.append('</p>')
+    # Um só parágrafo: o GitHub quebra a cada dois cartões sem a margem entre <p>
+    linhas = ['<p align="center">']
+    for app in subapps:
+        link = app.get('demo') or f"https://github.com/{USUARIO}/{app['repositorio']}"
+        alt = esc(f"{app['nome']}: {app['descricao']}")
+        linhas.append(f'  <a href="{link}"><img src="assets/subapps/{app["capa"]}.svg" width="48%" alt="{alt}"/></a>')
+    linhas.append('</p>')
     fontes = [f'  <a href="https://github.com/{USUARIO}/{a["repositorio"]}">{a["repositorio"]}</a>' for a in subapps]
     linhas += ['', '<p align="center"><sub>', '  Código-fonte:', ' ·\n'.join(fontes), '</sub></p>']
     return '\n'.join(linhas)
