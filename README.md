@@ -88,8 +88,8 @@ Na pesquisa, trabalho com **Deep Learning**, redes neurais artificiais, sinais c
 | 2026 | **Morfometria Computacional e IA:** otimização de peneiras no despolpamento do açaí em Breves-PA · *em andamento* | Projeto de pesquisa |
 | 2026 | [**MonitorAçaí:** rodízio de sensores de umidade do solo no SAF de açaí do Campus Breves](https://github.com/abner-lucas/monitor-acai) · *em andamento* | Pesquisa aberta |
 | 2024 | [Extração de características de EEG com DWT e classificação de grupos controle e superdotados](https://github.com/abner-lucas/EEG-Feature-Extraction-Classification) | Pesquisa aberta |
-| 2024 | [Predição de séries temporais de EEG com redes MLP](https://github.com/abner-lucas/EEG-Time-Series-Prediction) | Pesquisa aberta |
-| 2024 | [Pré-processamento de EEG (BrainVision) com MNE-Python](https://github.com/abner-lucas/EEG-Preprocessing-MNE) | Pesquisa aberta |
+| 2024 | Predição de séries temporais de EEG com redes MLP | Pesquisa aberta |
+| 2024 | Pré-processamento de EEG (BrainVision) com MNE-Python | Pesquisa aberta |
 | 2024 | [Otimização de hiperparâmetros de redes neurais com PSO](https://github.com/abner-lucas/PSO-Hyperparameter-Optimization-Classification) | Pesquisa aberta |
 | 2023 | [**Deep Learning Applied to ERP in the Search for Spatial Intelligence Signatures**](https://doi.org/10.1007/978-3-031-27524-1_77) · Springer | Capítulo de livro |
 | 2023 | **Consulta Inteligente:** chatbot com IA para atendimento à comunidade do IFPA Campus Breves | Projeto de pesquisa |
