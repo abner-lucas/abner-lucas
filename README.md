@@ -46,7 +46,6 @@ Na pesquisa, trabalho com **Deep Learning**, redes neurais artificiais, sinais c
 <p align="center">
   <a href="https://github.com/abner-lucas/geo3d-lab-interativo-cg"><img src="assets/subapps/geo3d.svg" width="48%" alt="Geo3D · Laboratório Interativo: Cinco sólidos com animações de planificação, projeções ortogonais e dez desafios. Acessível (WCAG 2.2 AA) e com Libras."/></a>
   <a href="https://abner-lucas.github.io/letramento-digital-em-ia/"><img src="assets/subapps/letramento-ia.svg" width="48%" alt="Letramento Digital em IA: Plataforma do curso de Letramento Digital em IA para estudantes e comunidades de Belém, em parceria PRODEPA, iSACI, IFPA e UFPA."/></a>
-  <a href="https://monitoracai.profabnerlucas.com"><img src="assets/subapps/monitor-acai.svg" width="48%" alt="MonitorAçaí: Rodízio aleatório de sensores de umidade do solo (FDR) no sistema agroflorestal irrigado de açaí do Campus Breves, com exportação para planilhas."/></a>
   <a href="https://abner-lucas.github.io/computacao-grafica/"><img src="assets/subapps/computacao-grafica.svg" width="48%" alt="Portal de Computação Gráfica: Trilha de aprendizado, modelos 3D interativos com Three.js e roteiros das avaliações práticas da disciplina."/></a>
   <a href="https://abner-lucas.github.io/programacao-web/"><img src="assets/subapps/programacao-web.svg" width="48%" alt="Portal de Programação Web: Projetos práticos comentados, roteiros em PDF e pacotes de atividades de HTML5, CSS3 e JavaScript."/></a>
   <a href="https://osi.profabnerlucas.com/"><img src="assets/subapps/missao-osi.svg" width="48%" alt="Missão OSI · Investigadores da Rede: A rede do laboratório caiu! Estudantes do 1º ano investigam as sete camadas com testes simulados (tensão, ARP, ping, TCP, HTTP), Atlas OSI e caderno de evidências."/></a>
@@ -55,14 +54,12 @@ Na pesquisa, trabalho com **Deep Learning**, redes neurais artificiais, sinais c
   <a href="https://abner-lucas.github.io/eletronica-basica/"><img src="assets/subapps/eletronica-basica.svg" width="48%" alt="Portal de Eletrônica Básica: Do elétron ao circuito: laboratório virtual e projetos de placa no EasyEDA, do pisca-LED com NE555 ao seletor de LEDs."/></a>
   <a href="https://abner-lucas.github.io/manutencao-suporte-pc/"><img src="assets/subapps/manutencao-suporte-pc.svg" width="48%" alt="Portal de Manutenção e Suporte: Bancada de montagem e POST, diagnóstico de defeitos, particionador MBR × GPT e laboratório de benchmark."/></a>
   <a href="https://abner-lucas.github.io/oficinas/impressao-3d"><img src="assets/subapps/oficinas.svg" width="48%" alt="Oficinas · Impressão 3D: Oficina aberta à comunidade: do modelo pronto à peça impressa, com simulador de fatiador, guias e material de apoio."/></a>
-  <a href="https://makermarajo.com/"><img src="assets/subapps/maker-marajo.svg" width="48%" alt="IFPA MAKER Marajó: Portal interativo 3D do laboratório de prototipagem do Campus Breves: equipamentos, projetos, serviços e agendamento."/></a>
 </p>
 
 <p align="center"><sub>
   Código-fonte:
   <a href="https://github.com/abner-lucas/geo3d-lab-interativo-cg">geo3d-lab-interativo-cg</a> ·
   <a href="https://github.com/abner-lucas/letramento-digital-em-ia">letramento-digital-em-ia</a> ·
-  <a href="https://github.com/abner-lucas/monitor-acai">monitor-acai</a> ·
   <a href="https://github.com/abner-lucas/computacao-grafica">computacao-grafica</a> ·
   <a href="https://github.com/abner-lucas/programacao-web">programacao-web</a> ·
   <a href="https://github.com/abner-lucas/missao-osi">missao-osi</a> ·
@@ -70,8 +67,7 @@ Na pesquisa, trabalho com **Deep Learning**, redes neurais artificiais, sinais c
   <a href="https://github.com/abner-lucas/redes-computadores">redes-computadores</a> ·
   <a href="https://github.com/abner-lucas/eletronica-basica">eletronica-basica</a> ·
   <a href="https://github.com/abner-lucas/manutencao-suporte-pc">manutencao-suporte-pc</a> ·
-  <a href="https://github.com/abner-lucas/oficinas">oficinas</a> ·
-  <a href="https://github.com/abner-lucas/maker-marajo">maker-marajo</a>
+  <a href="https://github.com/abner-lucas/oficinas">oficinas</a>
 </sub></p>
 <!-- subapps:fim -->
 
